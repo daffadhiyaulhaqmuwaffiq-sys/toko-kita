@@ -81,7 +81,7 @@ try {
         'INSERT INTO transaksi (order_id, nama_pembeli, telepon, alamat, total, status, status_pembayaran)
          VALUES (?, ?, ?, ?, ?, ?, ?)'
     );
-    $stmt->bind_param('ssss dss', $orderId, $nama, $telepon, $alamat, $total, $status, $statusPembayaran);
+    $stmt->bind_param('ssssdss', $orderId, $nama, $telepon, $alamat, $total, $status, $statusPembayaran);
     $stmt->execute();
 
     $transaksiId = $conn->insert_id;
