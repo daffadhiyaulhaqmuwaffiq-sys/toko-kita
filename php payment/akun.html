@@ -3,116 +3,122 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Akun - Toko Online</title>
+    <title>Akun - TokoKita</title>
     <style>
-        * { box-sizing: border-box; }
-        body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 16px;
-               font-family: system-ui, sans-serif; background: #f1f5f9; color: #0f172a; }
-        .kotak { width: 100%; max-width: 380px; background: #fff; padding: 28px; border-radius: 12px;
-                 box-shadow: 0 2px 12px rgba(0,0,0,.08); }
-        h1 { margin: 0 0 4px; font-size: 1.4rem; }
-        .sub { margin: 0 0 20px; color: #64748b; font-size: .95rem; }
-        label { display: block; margin: 12px 0 4px; font-size: .9rem; font-weight: 600; }
-        input { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font: inherit; }
-        input:focus-visible { outline: 3px solid #bfdbfe; border-color: #2563eb; }
-        button.utama { width: 100%; margin-top: 20px; padding: 11px; border: 0; border-radius: 8px;
-                       background: #2563eb; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
-        button.utama:hover { background: #1d4ed8; }
-        .pesan { margin-top: 14px; min-height: 1.2em; font-size: .9rem; color: #dc2626; }
-        .ganti { margin-top: 8px; text-align: center; font-size: .9rem; }
-        .ganti button { border: 0; background: none; color: #2563eb; font: inherit; cursor: pointer; padding: 0; }
-        .hidden { display: none; }
+        *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;font-family:system-ui,sans-serif;background:#f1f5f9;color:#0f172a}
+        .kotak{width:100%;max-width:400px;background:#fff;padding:28px;border-radius:12px;box-shadow:0 2px 12px #00000014}
+        h1{margin:0 0 4px;font-size:1.5rem}.sub{margin:0 0 20px;color:#64748b}
+        label{display:block;margin:12px 0 4px;font-size:.9rem;font-weight:600}
+        input{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
+        button.utama{width:100%;margin-top:20px;padding:11px;border:0;border-radius:8px;background:#2563eb;color:white;font:inherit;font-weight:600;cursor:pointer}
+        .pesan{margin-top:14px;min-height:1.2em;font-size:.9rem;color:#dc2626}.ganti{margin-top:8px;text-align:center;font-size:.9rem}
+        .ganti button{border:0;background:none;color:#2563eb;font:inherit;cursor:pointer;padding:0}.hidden{display:none}
+        .hint{font-size:.85rem;color:#64748b;line-height:1.5;margin-top:18px}
     </style>
 </head>
 <body>
-    <main class="kotak">
-        <h1 id="judul">Masuk</h1>
-        <p class="sub" id="sub">Masuk untuk melanjutkan belanja atau mengelola toko.</p>
+<main class="kotak">
+    <h1 id="judul">Masuk</h1>
+    <p class="sub" id="sub">Masuk untuk melanjutkan belanja atau mengelola toko.</p>
 
-        <div id="formMasuk">
-            <label for="mEmail">Email</label>
-            <input type="email" id="mEmail" autocomplete="username">
-            <label for="mPass">Kata sandi</label>
-            <input type="password" id="mPass" autocomplete="current-password">
-            <button type="button" class="utama" id="btnMasuk">Masuk</button>
-        </div>
+    <div id="formMasuk">
+        <label for="mEmail">Email</label>
+        <input type="email" id="mEmail" autocomplete="username" required>
+        <label for="mPass">Kata sandi</label>
+        <input type="password" id="mPass" autocomplete="current-password" required>
+        <button type="button" class="utama" id="btnMasuk">Masuk</button>
+    </div>
 
-        <div id="formDaftar" class="hidden">
-            <label for="dNama">Nama</label>
-            <input type="text" id="dNama" autocomplete="name">
-            <label for="dEmail">Email</label>
-            <input type="email" id="dEmail" autocomplete="username">
-            <label for="dPass">Kata sandi (minimal 6 karakter)</label>
-            <input type="password" id="dPass" autocomplete="new-password">
-            <button type="button" class="utama" id="btnDaftar">Buat akun</button>
-        </div>
+    <div id="formDaftar" class="hidden">
+        <label for="dNama">Nama</label>
+        <input type="text" id="dNama" autocomplete="name">
+        <label for="dEmail">Email</label>
+        <input type="email" id="dEmail" autocomplete="email">
+        <label for="dPass">Kata sandi (minimal 6 karakter)</label>
+        <input type="password" id="dPass" autocomplete="new-password">
+        <button type="button" class="utama" id="btnDaftar">Buat akun</button>
+    </div>
 
-        <p class="pesan" id="pesan" role="alert"></p>
-        <p class="ganti" id="ganti">Belum punya akun? <button type="button" id="btnGanti">Daftar</button></p>
-    </main>
+    <p class="pesan" id="pesan" role="alert"></p>
+    <p class="ganti" id="ganti">Belum punya akun? <button type="button" id="btnGanti">Daftar</button></p>
+    <p class="hint">Akun admin demo: admin@toko.com / admin123. Ganti kredensial sebelum aplikasi dipublikasikan.</p>
+</main>
+<script src="auth.js"></script>
+<script>
+(function () {
+    const $ = id => document.getElementById(id);
+    let mode = "masuk";
+    const sesi = ambilSesi();
+    if (sesi) {
+        window.location.replace(halamanUtama(sesi.role));
+        return;
+    }
 
-    <script src="auth.js"></script>
-    <script>
-        var mode = "masuk";
-        var $ = function (id) { return document.getElementById(id); };
+    function tampilkanMode(nextMode) {
+        mode = nextMode;
+        const masuk = mode === "masuk";
+        $("formMasuk").classList.toggle("hidden", !masuk);
+        $("formDaftar").classList.toggle("hidden", masuk);
+        $("judul").textContent = masuk ? "Masuk" : "Buat akun";
+        $("sub").textContent = masuk ? "Masuk untuk melanjutkan belanja atau mengelola toko." : "Daftar untuk mulai berbelanja.";
+        $("ganti").firstChild.textContent = masuk ? "Belum punya akun? " : "Sudah punya akun? ";
+        $("btnGanti").textContent = masuk ? "Daftar" : "Masuk";
+        $("pesan").textContent = "";
+    }
 
-        // Sudah login: langsung ke halaman sesuai peran
-        var sesi = ambilSesi();
-        if (sesi) window.location.replace(halamanUtama(sesi.role));
+    function masuk() {
+        const email = $("mEmail").value.trim().toLowerCase();
+        const pass = $("mPass").value;
+        let akun = null;
 
-        function tampilkanMode(m) {
-            mode = m;
-            var masuk = m === "masuk";
-            $("formMasuk").classList.toggle("hidden", !masuk);
-            $("formDaftar").classList.toggle("hidden", masuk);
-            $("judul").textContent = masuk ? "Masuk" : "Buat akun";
-            $("sub").textContent = masuk ? "Masuk untuk melanjutkan belanja atau mengelola toko."
-                                         : "Daftar untuk mulai berbelanja.";
-            $("ganti").firstChild.textContent = masuk ? "Belum punya akun? " : "Sudah punya akun? ";
-            $("btnGanti").textContent = masuk ? "Daftar" : "Masuk";
-            $("pesan").textContent = "";
+        if (email === AKUN_ADMIN.email && pass === AKUN_ADMIN.password) {
+            akun = AKUN_ADMIN;
+        } else {
+            akun = ambilDaftarUser().find(user => user.email === email && user.password === pass);
         }
 
-        function masuk() {
-            var email = $("mEmail").value.trim().toLowerCase();
-            var pass = $("mPass").value;
-            var akun = null;
-
-            if (email === AKUN_ADMIN.email && pass === AKUN_ADMIN.password) {
-                akun = AKUN_ADMIN;
-            } else {
-                akun = ambilDaftarUser().find(function (u) { return u.email === email && u.password === pass; });
-            }
-            if (!akun) { $("pesan").textContent = "Email atau kata sandi salah."; return; }
-
-            localStorage.setItem(KEY_SESI, JSON.stringify({ nama: akun.nama, email: akun.email, role: akun.role }));
-            window.location.href = halamanUtama(akun.role);
+        if (!akun) {
+            $("pesan").textContent = "Email atau kata sandi salah.";
+            return;
         }
 
-        function daftar() {
-            var nama = $("dNama").value.trim();
-            var email = $("dEmail").value.trim().toLowerCase();
-            var pass = $("dPass").value;
-            var daftarUser = ambilDaftarUser();
+        simpanSesi(akun);
+        window.location.href = halamanUtama(akun.role);
+    }
 
-            if (!nama || !email) { $("pesan").textContent = "Nama dan email wajib diisi."; return; }
-            if (pass.length < 6) { $("pesan").textContent = "Kata sandi minimal 6 karakter."; return; }
-            if (email === AKUN_ADMIN.email || daftarUser.some(function (u) { return u.email === email; })) {
-                $("pesan").textContent = "Email sudah terdaftar."; return;
-            }
+    function daftar() {
+        const nama = $("dNama").value.trim();
+        const email = $("dEmail").value.trim().toLowerCase();
+        const pass = $("dPass").value;
+        const users = ambilDaftarUser();
 
-            daftarUser.push({ nama: nama, email: email, password: pass, role: "user" });
-            localStorage.setItem(KEY_USER, JSON.stringify(daftarUser));
-            localStorage.setItem(KEY_SESI, JSON.stringify({ nama: nama, email: email, role: "user" }));
-            window.location.href = halamanUtama("user");
+        if (!nama || !email || !$("dEmail").checkValidity()) {
+            $("pesan").textContent = "Masukkan nama dan alamat email yang valid.";
+            return;
+        }
+        if (pass.length < 6) {
+            $("pesan").textContent = "Kata sandi minimal 6 karakter.";
+            return;
+        }
+        if (email === AKUN_ADMIN.email || users.some(user => user.email === email)) {
+            $("pesan").textContent = "Email sudah terdaftar.";
+            return;
         }
 
-        $("btnMasuk").addEventListener("click", masuk);
-        $("btnDaftar").addEventListener("click", daftar);
-        $("btnGanti").addEventListener("click", function () { tampilkanMode(mode === "masuk" ? "daftar" : "masuk"); });
-        document.addEventListener("keydown", function (e) {
-            if (e.key === "Enter") (mode === "masuk" ? masuk : daftar)();
-        });
-    </script>
+        const akun = {nama, email, password: pass, role: "user"};
+        users.push(akun);
+        localStorage.setItem(KEY_USER, JSON.stringify(users));
+        simpanSesi(akun);
+        window.location.href = HALAMAN_USER;
+    }
+
+    $("btnMasuk").addEventListener("click", masuk);
+    $("btnDaftar").addEventListener("click", daftar);
+    $("btnGanti").addEventListener("click", () => tampilkanMode(mode === "masuk" ? "daftar" : "masuk"));
+    document.addEventListener("keydown", event => {
+        if (event.key === "Enter") (mode === "masuk" ? masuk : daftar)();
+    });
+})();
+</script>
 </body>
 </html>
