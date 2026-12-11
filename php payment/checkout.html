@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout & Pembayaran - TokoKita</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .checkout-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem; }
+        .card-box { background: var(--white); padding: 1.5rem; border-radius: 10px; border: 1px solid var(--border); }
+        .form-group { margin-bottom: 1rem; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 0.4rem; font-size: 0.9rem; }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 0.65rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem; }
+        .payment-info { background: #eff6ff; border: 1px solid #bfdbfe; padding: 1rem; border-radius: 8px; margin-top: 0.75rem; font-size: 0.9rem; }
+        .order-item { display: flex; justify-content: space-between; padding: 0.6rem 0; border-bottom: 1px solid var(--border); font-size: 0.95rem; }
+        @media (max-width: 768px) { .checkout-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR BERSAMA -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">TokoKita</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="katalog.html">Katalog</a></li>
+            <li><a href="keranjang.html" class="active">Keranjang</a></li>
+            <li><a href="akun.html">Akun</a></li>
+            <li><a href="admin-dashboard.html">Admin</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <h2 class="section-title">Checkout & Konfirmasi Pembayaran</h2>
+
+        <div id="checkout-content" class="checkout-grid">
+            <!-- FORM PENGIRIMAN & PEMBAYARAN -->
+            <div class="card-box">
+                <h3 style="margin-bottom: 1rem;">1. Data Pengiriman</h3>
+                <div class="form-group">
+                    <label>Nama Penerima</label>
+                    <input type="text" id="nama-penerima" required>
+                </div>
+                <div class="form-group">
+                    <label>Nomor HP / WhatsApp</label>
+                    <input type="text" id="no-hp" placeholder="08xxxxxxxxxx" required>
+                </div>
+                <div class="form-group">
+                    <label>Alamat Lengkap Pengiriman</label>
+                    <textarea id="alamat-kirim" rows="3" placeholder="Jalan, RT/RW, Kecamatan, Kota, Kode Pos" required></textarea>
+                </div>
+
+                <h3 style="margin: 1.5rem 0 1rem;">2. Metode Pembayaran</h3>
+                <div class="form-group">
+                    <label>Pilih Metode</label>
+                    <select id="metode-bayar" onchange="tampilkanInfoBayar()">
+                        <option value="Transfer Bank (BCA)">Transfer Bank (BCA - 1234567890 a.n. TokoKita)</option>
+                        <option value="E-Wallet (QRIS / GoPay / DANA)">E-Wallet (QRIS / GoPay / DANA - 081234567890)</option>
+                        <option value="COD (Bayar di Tempat)">COD (Bayar di Tempat saat barang tiba)</option>
+                    </select>
+                    <div id="info-bayar" class="payment-info">
+                        Silakan transfer sesuai total tagihan ke rekening <strong>BCA 1234567890 a.n. TokoKita</strong>, lalu klik tombol konfirmasi di bawah.
+                    </div>
+                </div>
+
+                <div class="form-group" id="grup-bukti">
+                    <label>Upload Bukti Pembayaran (Opsional / Simulasi)</label>
+                    <input type="file" id="bukti-bayar" accept="image/*">
+                </div>
+
+                <button onclick="konfirmasiPesanan()" class="btn btn-primary" style="width: 100%; padding: 0.85rem; font-size: 1rem; margin-top: 0.5rem;">
+                    Saya Sudah Bayar & Buat Pesanan
+                </button>
+            </div>
+
+            <!-- RINGKASAN PESANAN -->
+            <div class="card-box" style="height: fit-content;">
+                <h3 style="margin-bottom: 1rem;">Ringkasan Pesanan</h3>
+                <div id="ringkasan-items"></div>
+                <div style="display: flex; justify-content: space-between; margin-top: 1rem; font-size: 1.15rem; font-weight: bold;">
+                    <span>Total Tagihan</span>
+                    <span id="ringkasan-total" style="color: var(--primary);">Rp 0</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER BERSAMA -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div>
+                <h3>TokoKita</h3>
+                <p style="color: #94a3b8; font-size: 0.9rem; margin-top: 0.4rem;">Solusi belanja kebutuhan teknologi terpercaya.</p>
+            </div>
+            <div class="footer-links">
+                <a href="tentang.html">Tentang Kami</a>
+                <a href="kontak.html">Kontak & Bantuan</a>
+                <a href="katalog.html">Semua Produk</a>
+            </div>
+        </div>
+        <div class="footer-bottom">&copy; 2026 TokoKita. Seluruh hak cipta dilindungi.</div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        const userLogin = JSON.parse(localStorage.getItem("userLogin"));
+        const keranjang = JSON.parse(localStorage.getItem("keranjangBelanja")) || [];
+
+        // Validasi akses halaman
+        if (!userLogin) {
+            alert("Silakan login terlebih dahulu!");
+            window.location.href = "akun.html";
+        } else if (keranjang.length === 0) {
+            alert("Keranjang Anda kosong!");
+            window.location.href = "katalog.html";
+        } else {
+            // Isi otomatis data dari profil user (Anggota 3)
+            document.getElementById("nama-penerima").value = userLogin.nama || "";
+            document.getElementById("no-hp").value = userLogin.telepon || "";
+            document.getElementById("alamat-kirim").value = userLogin.alamat || "";
+        }
+
+        // Render ringkasan belanja
+        let totalTagihan = 0;
+        const ringkasanEl = document.getElementById("ringkasan-items");
+        keranjang.forEach(item => {
+            const sub = item.harga * item.qty;
+            totalTagihan += sub;
+            ringkasanEl.innerHTML += `
+                <div class="order-item">
+                    <span>${item.nama} (x${item.qty})</span>
+                    <span>${formatRupiah(sub)}</span>
+                </div>`;
+        });
+        document.getElementById("ringkasan-total").textContent = formatRupiah(totalTagihan);
+
+        function tampilkanInfoBayar() {
+            const metode = document.getElementById("metode-bayar").value;
+            const info = document.getElementById("info-bayar");
+            const grupBukti = document.getElementById("grup-bukti");
+
+            if (metode.includes("Transfer")) {
+                info.innerHTML = "Silakan transfer sesuai total tagihan ke rekening <strong>BCA 1234567890 a.n. TokoKita</strong>, lalu klik tombol konfirmasi di bawah.";
+                grupBukti.style.display = "block";
+            } else if (metode.includes("E-Wallet")) {
+                info.innerHTML = "Scan QRIS atau transfer ke nomor <strong>081234567890 (GoPay/DANA a.n. TokoKita)</strong>.";
+                grupBukti.style.display = "block";
+            } else {
+                info.innerHTML = "Siapkan uang tunai pas saat kurir mengantarkan pesanan ke alamat Anda.";
+                grupBukti.style.display = "none";
+            }
+        }
+
+        // IMPLEMENTASI QUEUE (ENQUEUE PESANAN BARU KE ANTRIAN ADMIN)
+        function konfirmasiPesanan() {
+            const penerima = document.getElementById("nama-penerima").value.trim();
+            const hp = document.getElementById("no-hp").value.trim();
+            const alamat = document.getElementById("alamat-kirim").value.trim();
+            const metode = document.getElementById("metode-bayar").value;
+            const fileInput = document.getElementById("bukti-bayar");
+
+            if (!penerima || !hp || !alamat) {
+                alert("Harap lengkapi Nama Penerima, Nomor HP, dan Alamat Pengiriman!");
+                return;
+            }
+
+            // 1. Kurangi stok produk di array daftarProduk
+            let daftarProduk = getDaftarProduk();
+            keranjang.forEach(itemCart => {
+                const idx = daftarProduk.findIndex(p => p.id === itemCart.id);
+                if (idx !== -1) {
+                    daftarProduk[idx].stok = Math.max(0, daftarProduk[idx].stok - itemCart.qty);
+                }
+            });
+            localStorage.setItem("daftarProduk", JSON.stringify(daftarProduk));
+
+            // 2. Buat objek pesanan sesuai format kesepakatan bersama
+            const pesananBaru = {
+                idPesanan: "ORD-" + Date.now().toString().slice(-6),
+                username: userLogin.username,
+                namaPenerima: penerima,
+                telepon: hp,
+                alamat: alamat,
+                metodeBayar: metode,
+                buktiBayar: fileInput.files.length > 0 ? fileInput.files[0].name : (metode.includes("COD") ? "COD" : "Konfirmasi Tombol"),
+                items: keranjang,
+                total: totalTagihan,
+                tanggal: new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }),
+                status: "menunggu" // Status awal dalam Queue: "menunggu" -> "dikonfirmasi" -> "diproses" -> "selesai"
+            };
+
+            // 3. ENQUEUE: Masukkan pesanan ke akhir antrian (FIFO)
+            let queuePesanan = JSON.parse(localStorage.getItem("queuePesanan")) || [];
+            queuePesanan.push(pesananBaru); // Enqueue (masuk dari belakang/tail)
+            localStorage.setItem("queuePesanan", JSON.stringify(queuePesanan));
+
+            // 4. Kosongkan keranjang belanja
+            localStorage.removeItem("keranjangBelanja");
+
+            alert(`Pembayaran berhasil dikonfirmasi!\nID Pesanan Anda: ${pesananBaru.idPesanan}\nPesanan telah masuk antrian "Menunggu Konfirmasi" Admin.`);
+            window.location.href = "akun.html";
+        }
+    </script>
+</body>
+</html>

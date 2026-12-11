@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <script src="auth.js"></script>
+    requireRole("admin");
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Produk</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>Admin Toko</h2>
+
+        <nav>
+            <a href="admin-dashboard.html">Dashboard</a>
+            <a href="admin-produk.html" class="active">Kelola Produk</a>
+            <a href="admin-pesanan.html">Kelola Pesanan</a>
+            <a href="kontak.html">Kontak / Bantuan</a>
+            <a href="tentang.html">Tentang Kami</a>
+        </nav>
+    </aside>
+
+    <nav class="navbar">
+    <a href="index.html" class="logo">Nama Toko</a>
+
+    <ul class="nav-links">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="produk.html">Produk</a></li>
+        <li><a href="tentang.html">Tentang Kami</a></li>
+        <li><a href="kontak.html">Kontak</a></li>
+    </ul>
+</nav>
+
+    <main class="main">
+        <h1>Kelola Produk</h1>
+        <p>Tambah dan kelola produk toko online.</p>
+
+        <section class="content">
+            <h2>Tambah Produk</h2>
+
+            <form id="formProduk">
+                <input type="text" id="nama" placeholder="Nama Produk" required>
+
+                <input type="number" id="harga" placeholder="Harga Produk" min="1" required>
+
+                <input type="number" id="stok" placeholder="Stok Produk" required>
+
+                <input type="text" id="kategori" placeholder="Kategori Produk" required>
+
+                <button type="submit">Tambah Produk</button>
+            </form>
+        </section>
+
+        <section class="content">
+            <h2>Daftar Produk</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nama</th>
+                        <th>Harga</th>
+                        <th>Stok</th>
+                        <th>Kategori</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody id="daftarProduk"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="produk.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Header: judul di kiri, tombol keluar di kanan */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .btn-keluar {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            background: #dc2626;
+            color: #fff;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.2s;
+        }
+
+        .btn-keluar:hover {
+            background: #b91c1c;
+        }
+
+        .btn-keluar:focus-visible {
+            outline: 3px solid #fca5a5;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <h2>Admin Toko</h2>
+
+        <nav>
+            <a href="admin-dashboard.html" class="active">Dashboard</a>
+            <a href="admin-produk.html">Kelola Produk</a>
+            <a href="admin-pesanan.html">Kelola Pesanan</a>
+            <a href="kontak.html">Kontak / Bantuan</a>
+            <a href="tentang.html">Tentang Kami</a>
+        </nav>
+    </aside>
+
+    <main class="main">
+
+        <header class="header">
+            <div>
+                <h1>Dashboard Admin</h1>
+                <p>Selamat datang di panel admin toko online.</p>
+            </div>
+
+            <button type="button" class="btn-keluar" id="btnKeluar">Keluar</button>
+        </header>
+
+        <section class="cards">
+
+            <div class="card">
+                <h3>Total Produk</h3>
+                <p id="totalProduk">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Pesanan</h3>
+                <p id="totalPesanan">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Menunggu Konfirmasi</h3>
+                <p id="pesananMenunggu">0</p>
+            </div>
+
+        </section>
+
+        <section class="content">
+            <h2>Informasi Admin</h2>
+            <p>
+                Gunakan menu di sebelah kiri untuk mengelola
+                produk dan pesanan pelanggan.
+            </p>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+    <script src="auth.js"></script>
+    <script>
+        // Hanya admin yang boleh membuka halaman ini
+        requireRole("admin");
+        document.getElementById("btnKeluar").addEventListener("click", keluar);
+    </script>
+
+</body>
+</html>

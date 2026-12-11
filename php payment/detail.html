@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Produk - TokoKita</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>/* Reset & Variabel Warna Bersama */
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --dark: #1e293b;
+    --light: #f8fafc;
+    --gray: #64748b;
+    --border: #e2e8f0;
+    --white: #ffffff;
+    --accent: #f59e0b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--light);
+    color: var(--dark);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* NAVBAR BERSAMA */
+.navbar {
+    background-color: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--dark);
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--primary);
+}
+
+/* CONTAINER UTAMA */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 2rem auto;
+    flex: 1;
+}
+
+/* BANNER PROMO (BERANDA) */
+.hero-banner {
+    background: linear-gradient(135deg, var(--primary), #3b82f6);
+    color: var(--white);
+    padding: 3.5rem 2.5rem;
+    border-radius: 12px;
+    margin-bottom: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.hero-banner h1 {
+    font-size: 2.2rem;
+}
+
+.hero-banner p {
+    font-size: 1.1rem;
+    max-width: 600px;
+    opacity: 0.95;
+}
+
+/* TOMBOL */
+.btn {
+    display: inline-block;
+    padding: 0.65rem 1.25rem;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    transition: background 0.2s;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+}
+
+.btn-white {
+    background-color: var(--white);
+    color: var(--primary);
+    width: fit-content;
+}
+
+.btn-outline {
+    background-color: transparent;
+    border: 1px solid var(--primary);
+    color: var(--primary);
+}
+
+.btn-outline:hover {
+    background-color: var(--primary);
+    color: var(--white);
+}
+
+/* SECTION HEADER */
+.section-title {
+    font-size: 1.5rem;
+    margin-bottom: 1.25rem;
+    border-left: 4px solid var(--primary);
+    padding-left: 0.75rem;
+}
+
+/* GRID & KARTU PRODUK */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.product-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+}
+
+.product-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    background-color: #e2e8f0;
+}
+
+.product-info {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 0.5rem;
+}
+
+.badge-kategori {
+    font-size: 0.75rem;
+    background: #eff6ff;
+    color: var(--primary);
+    padding: 0.2rem 0.6rem;
+    border-radius: 99px;
+    width: fit-content;
+    font-weight: 600;
+}
+
+.product-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.product-price {
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.product-stock {
+    font-size: 0.85rem;
+    color: var(--gray);
+    margin-bottom: auto;
+}
+
+.card-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.card-actions .btn {
+    flex: 1;
+    font-size: 0.85rem;
+    padding: 0.5rem;
+}
+
+/* BAR PENCARIAN (KATALOG) */
+.search-bar {
+    background: var(--white);
+    padding: 1.25rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.search-bar input, .search-bar select {
+    padding: 0.65rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+.search-bar input {
+    flex: 1;
+    min-width: 220px;
+}
+
+/* HALAMAN DETAIL PRODUK */
+.detail-box {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.detail-box img {
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+}
+
+.detail-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.detail-price {
+    font-size: 1.75rem;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.detail-desc {
+    line-height: 1.6;
+    color: #334155;
+}
+
+/* FOOTER BERSAMA */
+.footer {
+    background-color: var(--dark);
+    color: var(--white);
+    padding: 2rem 5%;
+    margin-top: 3rem;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    border-bottom: 1px solid #334155;
+    padding-bottom: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.footer-links {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.footer-links a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.footer-links a:hover {
+    color: var(--white);
+}
+
+.footer-bottom {
+    text-align: center;
+    font-size: 0.85rem;
+    color: #94a3b8;
+}
+
+/* RESPONSIVE HP */
+@media (max-width: 768px) {
+    .detail-box {
+        grid-template-columns: 1fr;
+    }
+    .navbar {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+}</style>
+</head>
+<body>
+
+    <!-- NAVBAR BERSAMA -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">TokoKita</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="katalog.html" class="active">Katalog</a></li>
+            <li><a href="keranjang.html">Keranjang</a></li>
+            <li><a href="akun.html">Akun</a></li>
+            <li><a href="admin-dashboard.html">Admin</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <a href="katalog.html" class="btn btn-outline" style="margin-bottom: 1.5rem;">&larr; Kembali ke Katalog</a>
+        <div id="detail-container"></div>
+    </main>
+
+    <!-- FOOTER BERSAMA -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div>
+                <h3>TokoKita</h3>
+                <p style="color: #94a3b8; font-size: 0.9rem; margin-top: 0.4rem;">
+                    Solusi belanja kebutuhan teknologi terpercaya.
+                </p>
+            </div>
+            <div class="footer-links">
+                <a href="tentang.html">Tentang Kami</a>
+                <a href="kontak.html">Kontak & Bantuan</a>
+                <a href="katalog.html">Semua Produk</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+         
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script>
+        // Data awal produk (Format objek disepakati bersama)
+const produkAwal = [
+    {
+        id: "P001",
+        nama: "Laptop Asus Vivobook 14",
+        harga: 8500000,
+        stok: 10,
+        kategori: "Elektronik",
+        unggulan: true,
+        gambar: "https://placehold.co/400x300/2563eb/ffffff?text=Laptop+Asus",
+        deskripsi: "Laptop ringan untuk kuliah dan kerja. Prosesor Core i5, RAM 8GB, SSD 512GB NVMe, layar Full HD Anti-Glare."
+    },
+    {
+        id: "P002",
+        nama: "Mouse Wireless Logitech",
+        harga: 150000,
+        stok: 25,
+        kategori: "Aksesoris",
+        unggulan: false,
+        gambar: "https://placehold.co/400x300/0f172a/ffffff?text=Mouse+Wireless",
+        deskripsi: "Mouse nirkabel ergonomis dengan sensor optik presisi tinggi dan daya tahan baterai hingga 12 bulan."
+    },
+    {
+        id: "P003",
+        nama: "Keyboard Mechanical RGB",
+        harga: 450000,
+        stok: 15,
+        kategori: "Aksesoris",
+        unggulan: true,
+        gambar: "https://placehold.co/400x300/4f46e5/ffffff?text=Keyboard+RGB",
+        deskripsi: "Keyboard mekanikal compact 75% dengan Blue Switch tactile, hot-swappable, dan 18 mode lampu RGB."
+    },
+    {
+        id: "P004",
+        nama: "Headset Gaming Surround",
+        harga: 320000,
+        stok: 8,
+        kategori: "Audio",
+        unggulan: false,
+        gambar: "https://placehold.co/400x300/059669/ffffff?text=Headset+Gaming",
+        deskripsi: "Headset over-ear nyaman dengan driver 50mm, suara bass jernih, dan mikrofon noise-cancelling."
+    },
+    {
+        id: "P005",
+        nama: "Monitor LED IPS 24 Inch",
+        harga: 1750000,
+        stok: 5,
+        kategori: "Elektronik",
+        unggulan: true,
+        gambar: "https://placehold.co/400x300/d97706/ffffff?text=Monitor+24+Inch",
+        deskripsi: "Monitor bezel tipis panel IPS 100Hz dengan akurasi warna tinggi dan fitur Low Blue Light."
+    }
+];
+
+// Inisialisasi ke localStorage jika belum ada (agar terhubung dengan Anggota 2 & 4)
+if (!localStorage.getItem("daftarProduk")) {
+    localStorage.setItem("daftarProduk", JSON.stringify(produkAwal));
+}
+
+// Helper mengambil array produk terbaru
+function getDaftarProduk() {
+    return JSON.parse(localStorage.getItem("daftarProduk")) || [];
+}
+
+// Helper format Rupiah
+function formatRupiah(angka) {
+    return "Rp " + angka.toLocaleString("id-ID");
+}
+
+// Helper Tambah ke Keranjang +
+function tambahKeKeranjang(idProduk) {
+    const produkList = getDaftarProduk();
+    const produk = produkList.find(p => p.id === idProduk);
+
+    if (!produk || produk.stok <= 0) {
+        alert("Maaf, stok produk habis!");
+        return;
+    }
+
+    let keranjang = JSON.parse(localStorage.getItem("keranjangBelanja")) || [];
+    const indexAda = keranjang.findIndex(item => item.id === idProduk);
+
+    if (indexAda !== -1) {
+        keranjang[indexAda].qty += 1;
+    } else {
+        keranjang.push({
+            id: produk.id,
+            nama: produk.nama,
+            harga: produk.harga,
+            gambar: produk.gambar,
+            qty: 1
+        });
+    }
+
+    localStorage.setItem("keranjangBelanja", JSON.stringify(keranjang));
+    alert(`"${produk.nama}" berhasil ditambahkan ke keranjang!`);
+}
+        // Mengambil parameter ?id= dari URL
+        const params = new URLSearchParams(window.location.search);
+        const idProduk = params.get("id");
+        const produk = getDaftarProduk().find(p => p.id === idProduk);
+        const container = document.getElementById("detail-container");
+
+        if (!produk) {
+            container.innerHTML = "<p>Produk tidak ditemukan.</p>";
+        } else {
+            container.innerHTML = `
+                <div class="detail-box">
+                    <img src="${produk.gambar}" alt="${produk.nama}">
+                    <div class="detail-content">
+                        <span class="badge-kategori">${produk.kategori}</span>
+                        <h1>${produk.nama}</h1>
+                        <div class="detail-price">${formatRupiah(produk.harga)}</div>
+                        <p><strong>Stok Tersedia:</strong> ${produk.stok} unit</p>
+                        <p class="detail-desc">${produk.deskripsi}</p>
+                        <div style="margin-top: 1rem;">
+                            <button onclick="tambahKeKeranjang('${produk.id}')" class="btn btn-primary" style="padding: 0.85rem 2rem; font-size: 1rem;">
+                                + Tambah ke Keranjang
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
