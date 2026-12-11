@@ -1,461 +1,112 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kelola Pesanan - Admin</title>
-    <link rel="stylesheet" href="style.css">
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            display: block !important;
-            font-family: Arial, sans-serif;
-            background: #f1f5f9;
-            color: #1e293b;
-        }
-
-        /* SIDEBAR */
-        .pesanan-sidebar {
-            width: 260px;
-            height: 100vh;
-            background: #1e3a5f;
-            position: fixed;
-            top: 0;
-            left: 0;
-            padding: 30px 20px;
-            z-index: 100;
-        }
-
-        .pesanan-sidebar h2 {
-            color: white;
-            text-align: center;
-            margin-bottom: 45px;
-            font-size: 24px;
-        }
-
-        .pesanan-sidebar a {
-            display: block;
-            text-decoration: none;
-            color: #dbeafe;
-            padding: 14px 15px;
-            margin-bottom: 10px;
-            border-radius: 9px;
-            font-size: 15px;
-            transition: 0.3s;
-        }
-
-        .pesanan-sidebar a:hover,
-        .pesanan-sidebar a.active {
-            background: #2563eb;
-            color: white;
-        }
-
-        .pesanan-sidebar a.active {
-            font-weight: bold;
-        }
-
-        /* MAIN CONTENT */
-        .pesanan-main {
-            margin-left: 260px;
-            padding: 40px;
-            min-height: 100vh;
-            width: calc(100% - 260px);
-        }
-
-        /* HEADER */
-        .pesanan-header {
-            margin-bottom: 30px;
-        }
-
-        .pesanan-header h1 {
-            font-size: 30px;
-            margin-bottom: 8px;
-        }
-
-        .pesanan-header p {
-            color: #64748b;
-            font-size: 15px;
-        }
-
-        /* CARD */
-        .pesanan-card {
-            background: white;
-            padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0 3px 10px #00000010;
-            overflow-x: auto;
-        }
-
-        .pesanan-card h2 {
-            font-size: 21px;
-            margin-bottom: 22px;
-        }
-
-        /* SEARCH */
-        .pesanan-search {
-            margin-bottom: 20px;
-            width: 100%;
-        }
-
-        .pesanan-search input {
-            width: 100%;
-            max-width: 400px;
-            padding: 13px 16px;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            font-size: 14px;
-            outline: none;
-            transition: 0.2s;
-        }
-
-        .pesanan-search input:focus {
-            border-color: #2563eb;
-            box-shadow: 0 0 0 3px #2563eb20;
-        }
-
-        .pesanan-search input::placeholder {
-            color: #94a3b8;
-        }
-
-        .jumlah-hasil {
-            color: #64748b;
-            font-size: 13px;
-            margin-top: 10px;
-        }
-
-        /* TABLE */
-        .pesanan-table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 700px;
-        }
-
-        .pesanan-table th {
-            background: #f1f5f9;
-            color: #334155;
-            text-align: left;
-            padding: 16px;
-            font-size: 14px;
-        }
-
-        .pesanan-table td {
-            padding: 17px 16px;
-            border-bottom: 1px solid #e2e8f0;
-            font-size: 14px;
-        }
-
-        .pesanan-table tbody tr:hover {
-            background: #f8fafc;
-        }
-
-        /* STATUS */
-        .status {
-            display: inline-block;
-            padding: 7px 12px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: bold;
-        }
-
-        .menunggu {
-            background: #fef3c7;
-            color: #92400e;
-        }
-
-        .dikonfirmasi {
-            background: #ede9fe;
-            color: #5b21b6;
-        }
-
-        .diproses {
-            background: #dbeafe;
-            color: #1e40af;
-        }
-
-        .selesai {
-            background: #dcfce7;
-            color: #166534;
-        }
-
-        .dibatalkan {
-            background: #fee2e2;
-            color: #991b1b;
-        }
-
-        /* FOOTER */
-        .pesanan-footer {
-            text-align: center;
-            color: #64748b;
-            margin-top: 40px;
-            padding: 20px;
-            font-size: 13px;
-        }
-
-        /* RESPONSIVE */
-        @media (max-width: 700px) {
-            .pesanan-sidebar {
-                width: 100%;
-                height: auto;
-                position: relative;
-                padding: 20px;
-            }
-
-            .pesanan-sidebar h2 {
-                margin-bottom: 20px;
-            }
-
-            .pesanan-sidebar a {
-                padding: 10px;
-                font-size: 14px;
-            }
-
-            .pesanan-main {
-                margin-left: 0;
-                width: 100%;
-                padding: 20px;
-            }
-
-            .pesanan-header h1 {
-                font-size: 24px;
-            }
-
-            .pesanan-search input {
-                max-width: 100%;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kelola Pesanan - Admin TokoKita</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#1e293b;font-family:Arial,sans-serif}
+.sidebar{width:250px;min-height:100vh;background:#1e293b;position:fixed;padding:28px 18px;color:white}
+.sidebar h2{text-align:center;margin:5px 0 35px}.sidebar a{display:block;color:#dbeafe;text-decoration:none;padding:13px;border-radius:8px;margin:6px 0}
+.sidebar a:hover,.sidebar a.active{background:#2563eb;color:#fff}
+.main{margin-left:250px;padding:36px;min-height:100vh}.header{margin-bottom:24px}
+.header p{color:#64748b}.card{background:white;padding:22px;border-radius:12px;box-shadow:0 3px 12px #0000000c;overflow-x:auto}
+.search{width:100%;max-width:480px;padding:12px;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:16px;font-size:15px}
+table{width:100%;min-width:900px;border-collapse:collapse}th,td{text-align:left;padding:13px;border-bottom:1px solid #e2e8f0;vertical-align:top}
+th{background:#f8fafc}select,button{padding:8px;border:1px solid #cbd5e1;border-radius:6px}
+button{background:#2563eb;color:white;border:0;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
+.badge{display:inline-block;padding:6px 9px;border-radius:16px;background:#e2e8f0;font-size:12px;font-weight:bold}
+.error{color:#b91c1c;margin:12px 0}.muted{font-size:12px;color:#64748b}
+@media(max-width:720px){.sidebar{position:relative;width:100%;min-height:auto}.main{margin:0;padding:18px}}
+</style>
 </head>
-
 <body>
+<aside class="sidebar">
+<h2>Admin Toko</h2>
+<nav>
+<a href="admin-dashboard.html">Dashboard</a>
+<a href="admin-produk.html">Kelola Produk</a>
+<a class="active" href="admin-pesanan.html">Kelola Pesanan</a>
+<a href="kontak.html">Kontak / Bantuan</a>
+<a href="tentang.html">Tentang Kami</a>
+<a href="katalog.html">Lihat Toko</a>
+<a href="#" id="btn-keluar">Keluar</a>
+</nav>
+</aside>
+<main class="main">
+<header class="header"><h1>Kelola Pesanan</h1><p>Pesanan dari pelanggan yang tersimpan di database MySQL.</p></header>
+<section class="card">
+<input id="cariPesanan" class="search" type="search" placeholder="Cari ID pesanan, nama, produk, atau status...">
+<p id="jumlahHasil" class="muted">Memuat pesanan...</p>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>No.</th><th>ID Pesanan</th><th>Pelanggan</th><th>Produk</th><th>Jumlah</th><th>Total</th><th>Pembayaran</th><th>Status</th><th>Ubah Status</th></tr></thead>
+<tbody id="daftarPesanan"><tr><td colspan="9">Memuat data...</td></tr></tbody>
+</table>
+</div>
+<p id="pesanError" class="error" role="alert"></p>
+</section>
+</main>
+<script src="auth.js"></script>
+<script>
+if (!requireRole("admin")) { /* halaman akan dialihkan */ }
+else {
+document.getElementById("btn-keluar").addEventListener("click",function(e){e.preventDefault();keluar()});
+const tbody=document.getElementById("daftarPesanan");
+const search=document.getElementById("cariPesanan");
+const hasil=document.getElementById("jumlahHasil");
+const errorBox=document.getElementById("pesanError");
+let allOrders=[];
+const validStatuses=["menunggu","dikonfirmasi","diproses","selesai","dibatalkan"];
+const rupiah=n=>"Rp "+Number(n||0).toLocaleString("id-ID");
 
-    <!-- SIDEBAR -->
-    <aside class="pesanan-sidebar">
-        <h2>Admin Toko</h2>
+function cell(row,value){const td=document.createElement("td");td.textContent=value;row.append(td);return td}
+function render(){
+const keyword=search.value.trim().toLowerCase();
+const orders=allOrders.filter(o=>{
+const names=(o.items||[]).map(p=>p.nama).join(" ");
+return [o.idPesanan,o.namaPenerima,o.status,o.statusPembayaran,names].some(v=>String(v||"").toLowerCase().includes(keyword));
+});
+tbody.replaceChildren();
+if(!orders.length){const tr=document.createElement("tr");const td=cell(tr,"Tidak ada pesanan yang cocok.");td.colSpan=9;tbody.append(tr)}
+orders.forEach((order,index)=>{
+const tr=document.createElement("tr");
+cell(tr,String(index+1));cell(tr,order.idPesanan);cell(tr,order.namaPenerima);
+cell(tr,(order.items||[]).map(p=>p.nama+" (x"+p.qty+")").join(", ")||"-");
+cell(tr,String((order.items||[]).reduce((sum,p)=>sum+Number(p.qty||0),0)));
+cell(tr,rupiah(order.total));cell(tr,(order.metodeBayar||"-")+" / "+(order.statusPembayaran||"-"));
+const tdStatus=cell(tr,"");const badge=document.createElement("span");badge.className="badge";badge.textContent=order.status;tdStatus.append(badge);
+const tdAction=cell(tr,"");const select=document.createElement("select");
+validStatuses.forEach(status=>{const option=document.createElement("option");option.value=status;option.textContent=status;option.selected=status===order.status;select.append(option)});
+const save=document.createElement("button");save.textContent="Simpan";save.style.marginLeft="6px";
+save.addEventListener("click",()=>ubahStatus(order.idPesanan,select.value,save));
+tdAction.append(select,save);tbody.append(tr);
+});
+hasil.textContent="Menampilkan "+orders.length+" dari "+allOrders.length+" pesanan.";
+}
 
-        <nav>
-            <a href="admin-dashboard.html">Dashboard</a>
-            <a href="admin-produk.html">Kelola Produk</a>
-            <a href="admin-pesanan.html" class="active">Kelola Pesanan</a>
-            <a href="kontak.html">Kontak / Bantuan</a>
-            <a href="tentang.html">Tentang Kami</a>
-        </nav>
-    </aside>
+async function muatPesanan(){
+try{
+errorBox.textContent="";
+const response=await fetch("pesanan_api.php?action=list",{cache:"no-store"});
+const data=await response.json();
+if(!response.ok||data.status!=="success")throw new Error(data.message||"Tidak dapat mengambil data pesanan.");
+allOrders=data.orders||[];render();
+}catch(error){errorBox.textContent=error.message;hasil.textContent="Gagal memuat pesanan."}
+}
 
-    <!-- MAIN CONTENT -->
-    <main class="pesanan-main">
-
-        <header class="pesanan-header">
-            <h1>Kelola Pesanan</h1>
-            <p>Daftar pesanan yang masuk ke toko online.</p>
-        </header>
-
-        <!-- DAFTAR PESANAN -->
-        <section class="pesanan-card">
-
-            <h2>Daftar Pesanan</h2>
-
-            <!-- SEARCH -->
-            <div class="pesanan-search">
-                <input
-                    type="text"
-                    id="cariPesanan"
-                    placeholder="Cari ID pesanan, nama pelanggan, produk, atau status..."
-                    autocomplete="off"
-                >
-
-                <p class="jumlah-hasil" id="jumlahHasil">
-                    Memuat data pesanan...
-                </p>
-            </div>
-
-            <!-- TABLE -->
-            <table class="pesanan-table">
-
-                <thead>
-                    <tr>
-                        <th>No.</th>
-                        <th>ID Pesanan</th>
-                        <th>Nama Pelanggan</th>
-                        <th>Produk</th>
-                        <th>Jumlah</th>
-                        <th>Total Harga</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-
-                <tbody id="daftarPesanan">
-                    <tr>
-                        <td colspan="7" style="text-align:center;">
-                            Memuat data pesanan...
-                        </td>
-                    </tr>
-                </tbody>
-
-            </table>
-        </section>
-
-        <footer class="pesanan-footer">
-            &copy; 2026 TokoKita. All Rights Reserved.
-        </footer>
-
-    </main>
-
-    <!-- JAVASCRIPT UTAMA -->
-    <script src="script.js"></script>
-
-    <!-- JAVASCRIPT KELOLA PESANAN -->
-    <script>
-
-        // MENAMPILKAN DAN MENCARI PESANAN
-        function tampilkanPesanan() {
-
-            const semuaPesanan = getDaftarPesanan();
-
-            const tbody = document.getElementById("daftarPesanan");
-            const inputCari = document.getElementById("cariPesanan");
-            const jumlahHasil = document.getElementById("jumlahHasil");
-
-            const keyword = inputCari.value
-                .toLowerCase()
-                .trim();
-
-            // FILTER PESANAN
-            const pesanan = semuaPesanan.filter(item => {
-
-                const id = String(item.idPesanan || "").toLowerCase();
-
-                const nama = String(item.namaPenerima || "").toLowerCase();
-
-                const status = String(item.status || "menunggu").toLowerCase();
-
-                const namaProduk = (item.items || [])
-                    .map(p => String(p.nama || ""))
-                    .join(" ")
-                    .toLowerCase();
-
-                return (
-                    id.includes(keyword) ||
-                    nama.includes(keyword) ||
-                    namaProduk.includes(keyword) ||
-                    status.includes(keyword)
-                );
-
-            });
-
-            tbody.innerHTML = "";
-
-            // JIKA TIDAK ADA DATA
-            if (pesanan.length === 0) {
-
-                tbody.innerHTML = `
-                    <tr>
-                        <td colspan="7" style="text-align:center;padding:25px;">
-                            Tidak ada pesanan yang cocok dengan pencarian.
-                        </td>
-                    </tr>
-                `;
-
-                jumlahHasil.textContent =
-                    "Ditemukan 0 pesanan.";
-
-                return;
-            }
-
-            // TAMPILKAN DATA PESANAN
-            pesanan.forEach((item, index) => {
-
-                const items = item.items || [];
-
-                const produk = items.map(p =>
-                    `${p.nama} (x${p.qty})`
-                ).join(", ");
-
-                const jumlah = items.reduce((total, p) =>
-                    total + Number(p.qty || 0), 0
-                );
-
-                const status = String(
-                    item.status || "menunggu"
-                ).toLowerCase();
-
-                const statusClass = [
-                    "menunggu",
-                    "dikonfirmasi",
-                    "diproses",
-                    "selesai",
-                    "dibatalkan"
-                ].includes(status) ? status : "menunggu";
-
-                const tr = document.createElement("tr");
-
-                const data = [
-                    index + 1,
-                    item.idPesanan || "-",
-                    item.namaPenerima || "-",
-                    produk || "-",
-                    jumlah,
-                    formatRupiah(Number(item.total) || 0)
-                ];
-
-                // MEMBUAT KOLOM TABEL
-                data.forEach(nilai => {
-
-                    const td = document.createElement("td");
-
-                    td.textContent = nilai;
-
-                    tr.appendChild(td);
-
-                });
-
-                // KOLOM STATUS
-                const tdStatus = document.createElement("td");
-
-                const badge = document.createElement("span");
-
-                badge.className = "status " + statusClass;
-
-                badge.textContent =
-                    status.charAt(0).toUpperCase() + status.slice(1);
-
-                tdStatus.appendChild(badge);
-
-                tr.appendChild(tdStatus);
-
-                tbody.appendChild(tr);
-
-            });
-
-            // JUMLAH HASIL PENCARIAN
-            jumlahHasil.textContent =
-                `Menampilkan ${pesanan.length} dari ${semuaPesanan.length} pesanan.`;
-
-        }
-
-        // PENCARIAN LANGSUNG SAAT MENGETIK
-        document.getElementById("cariPesanan")
-            .addEventListener("input", tampilkanPesanan);
-
-        // MEMUAT PESANAN SAAT HALAMAN DIBUKA
-        document.addEventListener("DOMContentLoaded", tampilkanPesanan);
-
-        // MEMPERBARUI JIKA DATA BERUBAH DI TAB LAIN
-        window.addEventListener("storage", function(event) {
-
-            if (event.key === "queuePesanan") {
-                tampilkanPesanan();
-            }
-
-        });
-
-    </script>
-
+async function ubahStatus(orderId,status,button){
+button.disabled=true;
+try{
+const response=await fetch("pesanan_api.php?action=update_status",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({order_id:orderId,status})});
+const data=await response.json();
+if(!response.ok||data.status!=="success")throw new Error(data.message||"Status gagal diperbarui.");
+await muatPesanan();
+}catch(error){errorBox.textContent=error.message;button.disabled=false}
+}
+search.addEventListener("input",render);
+muatPesanan();
+}
+</script>
 </body>
 </html>
