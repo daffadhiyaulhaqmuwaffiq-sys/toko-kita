@@ -28,7 +28,7 @@ $items   = $input['items'] ?? [];
 if ($nama === '' || $telepon === '' || $alamat === '') {
     kirimJson(422, ['status' => 'error', 'message' => 'Nama, nomor HP, dan alamat wajib diisi.']);
 }
-if (mb_strlen($nama) > 120 || mb_strlen($telepon) > 25 || mb_strlen($alamat) > 1000) {
+if (strlen($nama) > 120 || strlen($telepon) > 25 || strlen($alamat) > 1000) {
     kirimJson(422, ['status' => 'error', 'message' => 'Ada data checkout yang terlalu panjang.']);
 }
 if (!is_array($items) || count($items) < 1 || count($items) > 50) {
@@ -49,8 +49,8 @@ foreach ($items as $item) {
     $harga = filter_var($item['harga'] ?? null, FILTER_VALIDATE_INT);
     $qty = filter_var($item['qty'] ?? null, FILTER_VALIDATE_INT);
 
-    if ($produkId === '' || $namaProduk === '' || mb_strlen($produkId) > 50 ||
-        mb_strlen($namaProduk) > 150 || $harga === false || $harga < 1 ||
+    if ($produkId === '' || $namaProduk === '' || strlen($produkId) > 50 ||
+        strlen($namaProduk) > 150 || $harga === false || $harga < 1 ||
         $harga > 100000000000 || $qty === false || $qty < 1 || $qty > 99) {
         kirimJson(422, ['status' => 'error', 'message' => 'Ada item dengan harga atau jumlah yang tidak valid.']);
     }
