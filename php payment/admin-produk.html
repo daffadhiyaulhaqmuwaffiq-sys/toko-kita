@@ -1,78 +1,50 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <script src="auth.js"></script>
-    requireRole("admin");
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kelola Produk</title>
+    <title>Kelola Produk - TokoKita</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
     <aside class="sidebar">
         <h2>Admin Toko</h2>
-
         <nav>
             <a href="admin-dashboard.html">Dashboard</a>
             <a href="admin-produk.html" class="active">Kelola Produk</a>
             <a href="admin-pesanan.html">Kelola Pesanan</a>
             <a href="kontak.html">Kontak / Bantuan</a>
             <a href="tentang.html">Tentang Kami</a>
+            <a href="katalog.html">Lihat Toko</a>
         </nav>
     </aside>
-
-    <nav class="navbar">
-    <a href="index.html" class="logo">Nama Toko</a>
-
-    <ul class="nav-links">
-        <li><a href="index.html">Beranda</a></li>
-        <li><a href="produk.html">Produk</a></li>
-        <li><a href="tentang.html">Tentang Kami</a></li>
-        <li><a href="kontak.html">Kontak</a></li>
-    </ul>
-</nav>
-
     <main class="main">
-        <h1>Kelola Produk</h1>
-        <p>Tambah dan kelola produk toko online.</p>
-
+        <header class="header">
+            <div><h1>Kelola Produk</h1><p>Tambah, edit, dan hapus produk toko.</p></div>
+            <button type="button" class="btn-keluar" onclick="keluar()">Keluar</button>
+        </header>
         <section class="content">
-            <h2>Tambah Produk</h2>
-
+            <h2>Tambah / Edit Produk</h2>
             <form id="formProduk">
-                <input type="text" id="nama" placeholder="Nama Produk" required>
-
+                <input type="text" id="nama" placeholder="Nama Produk" required maxlength="120">
                 <input type="number" id="harga" placeholder="Harga Produk" min="1" required>
-
-                <input type="number" id="stok" placeholder="Stok Produk" required>
-
-                <input type="text" id="kategori" placeholder="Kategori Produk" required>
-
+                <input type="number" id="stok" placeholder="Stok Produk" min="0" step="1" required>
+                <input type="text" id="kategori" placeholder="Kategori Produk" required maxlength="80">
                 <button type="submit">Tambah Produk</button>
             </form>
         </section>
-
         <section class="content">
             <h2>Daftar Produk</h2>
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>Nama</th>
-                        <th>Harga</th>
-                        <th>Stok</th>
-                        <th>Kategori</th>
-                        <th>Aksi</th>
-                    </tr>
-                </thead>
-
-                <tbody id="daftarProduk"></tbody>
-            </table>
+            <div style="overflow-x:auto">
+                <table>
+                    <thead><tr><th>Nama</th><th>Harga</th><th>Stok</th><th>Kategori</th><th>Aksi</th></tr></thead>
+                    <tbody id="daftarProduk"></tbody>
+                </table>
+            </div>
         </section>
     </main>
-
+    <script src="auth.js"></script>
+    <script>if (!requireRole("admin")) { /* dialihkan oleh pemeriksaan peran */ }</script>
     <script src="produk.js"></script>
-
 </body>
 </html>

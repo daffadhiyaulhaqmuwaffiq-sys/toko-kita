@@ -1,14 +1,19 @@
 <?php
-// config.php — Koneksi database
-// Versi ini TIDAK memakai API pihak ketiga (seperti Midtrans).
-// Sistem pembayaran disimulasikan sendiri lewat api_bayar.php.
+// Konfigurasi koneksi MySQL untuk aplikasi TokoKita.
+// Sesuaikan nilai ini dengan pengaturan MySQL di komputer/server kamu.
+
+mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
 $host = 'localhost';
 $db   = 'toko_ecommerce';
 $user = 'root';
 $pass = '';
 
-$conn = new mysqli($host, $user, $pass, $db);
-if ($conn->connect_error) {
-    die('Koneksi database gagal: ' . $conn->connect_error);
+try {
+    $conn = new mysqli($host, $user, $pass, $db);
+    $conn->set_charset('utf8mb4');
+} catch (mysqli_sql_exception $e) {
+    error_log('TokoKita database connection error: ' . $e->getMessage());
+    http_response_code(500);
+    exit('Koneksi database gagal. Pastikan MySQL aktif dan file database.sql sudah diimpor.');
 }
